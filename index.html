@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I-SENSE V3 — Rapport d'avancement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Cairo:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070d38;
+    --bg-1:#0a1550;
+    --bg-2:#131f6b;
+    --surface:rgba(255,255,255,0.055);
+    --surface-hover:rgba(255,255,255,0.09);
+    --chip:#e8ecfb;
+    --chip-text:#0a1550;
+    --text:#ffffff;
+    --text-dim:#aab4e8;
+    --text-faint:#6672ad;
+    --amber:#ffb627;
+    --cyan:#4fd8eb;
+    --border:rgba(255,255,255,0.13);
+    --border-soft:rgba(255,255,255,0.07);
+    --radius:18px;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --font-display-ar:'Cairo', sans-serif;
+    --font-body-ar:'Tajawal', sans-serif;
+  }
+
+  [data-theme="light"]{
+    --bg-0:#eef1ff;
+    --bg-1:#f5f7ff;
+    --bg-2:#e3e8fd;
+    --surface:#ffffff;
+    --surface-hover:#f2f4ff;
+    --chip:#0a1550;
+    --chip-text:#e8ecfb;
+    --text:#0a1550;
+    --text-dim:#454f8f;
+    --text-faint:#8a92c4;
+    --amber:#b9740a;
+    --cyan:#0a7f92;
+    --border:rgba(10,21,80,0.13);
+    --border-soft:rgba(10,21,80,0.06);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:
+      radial-gradient(ellipse 1200px 800px at 15% -5%, var(--bg-2), transparent 60%),
+      radial-gradient(ellipse 900px 700px at 100% 10%, var(--bg-2), transparent 55%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-0) 40%, var(--bg-0));
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:var(--font-body);
+    min-height:100vh;
+    transition:background .4s ease, color .4s ease;
+    overflow-x:hidden;
+  }
+
+  [dir="rtl"] body{ font-family:var(--font-body-ar); }
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] .step-title, [dir="rtl"] .logo-word{ font-family:var(--font-display-ar); }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 6vw;
+    backdrop-filter:blur(14px);
+    background:color-mix(in srgb, var(--bg-1) 55%, transparent);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand svg{width:30px;height:30px;flex-shrink:0;}
+  .logo-word{font-family:var(--font-display); font-weight:700; font-size:19px; letter-spacing:.5px;}
+  .logo-word span{color:var(--amber);}
+
+  .controls{display:flex; gap:10px;}
+  .ctrl-btn{
+    display:flex; align-items:center; gap:7px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:9px 15px;
+    border-radius:999px;
+    font-family:var(--font-body);
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.2s;
+  }
+  [dir="rtl"] .ctrl-btn{font-family:var(--font-body-ar);}
+  .ctrl-btn:hover{background:var(--surface-hover); border-color:var(--cyan);}
+  .ctrl-btn svg{width:15px;height:15px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:9vh 6vw 8vh;
+    max-width:1180px;
+    position:relative;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px;
+    font-family:var(--font-mono);
+    font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--cyan);
+    background:color-mix(in srgb, var(--cyan) 12%, transparent);
+    border:1px solid color-mix(in srgb, var(--cyan) 35%, transparent);
+    padding:6px 14px 6px 10px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:pulse-dot 1.8s infinite;}
+  @keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.35;}}
+
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 74px);
+    line-height:1.02;
+    letter-spacing:-.02em;
+    max-width:16ch;
+  }
+  h1 .accent{color:var(--amber);}
+
+  .hero-sub{
+    margin-top:26px;
+    max-width:56ch;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--text-dim);
+  }
+
+  .hero-meta{
+    margin-top:44px;
+    display:flex; flex-wrap:wrap; gap:34px;
+  }
+  .meta-item .num{font-family:var(--font-display); font-weight:700; font-size:30px;}
+  .meta-item .lbl{font-size:12.5px; color:var(--text-faint); margin-top:2px; text-transform:uppercase; letter-spacing:.08em;}
+
+  /* ---------- waveform divider ---------- */
+  .wave-divider{width:100%; height:70px; margin:0 0 20px;}
+  .wave-divider path{
+    stroke:var(--cyan);
+    stroke-width:1.6;
+    fill:none;
+    opacity:.55;
+    stroke-dasharray:6 7;
+  }
+
+  /* ---------- flow section ---------- */
+  .flow-section{padding:20px 6vw 10vh; position:relative;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head .tag{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--amber); display:block; margin-bottom:14px;
+  }
+  .section-head h2{
+    font-family:var(--font-display); font-weight:700;
+    font-size:clamp(26px,3.4vw,38px);
+  }
+
+  .spine-wrap{position:relative;}
+  .spine-line{
+    position:absolute; left:29px; top:14px; bottom:14px; width:2px;
+    background:linear-gradient(180deg, var(--cyan), var(--amber) 60%, transparent);
+    opacity:.4;
+  }
+  [dir="rtl"] .spine-line{ left:auto; right:29px; }
+
+  .step{
+    position:relative;
+    display:grid;
+    grid-template-columns:60px 1fr;
+    gap:26px;
+    padding:26px 0;
+  }
+  [dir="rtl"] .step{ grid-template-columns:1fr 60px; }
+  [dir="rtl"] .step .step-num{ order:2; }
+  [dir="rtl"] .step .card{ order:1; }
+
+  .step-num{
+    position:relative; z-index:2;
+    width:60px; height:60px;
+    border-radius:50%;
+    background:var(--bg-1);
+    border:1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono);
+    font-size:14px; font-weight:500;
+    color:var(--cyan);
+    flex-shrink:0;
+    transition:.25s;
+  }
+  .step:hover .step-num{border-color:var(--cyan); box-shadow:0 0 0 5px color-mix(in srgb, var(--cyan) 12%, transparent);}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    flex-wrap:wrap;
+    transition:.25s;
+  }
+  .card:hover{background:var(--surface-hover); border-color:color-mix(in srgb, var(--cyan) 45%, var(--border)); transform:translateY(-2px);}
+
+  .card-left{min-width:240px; flex:1;}
+  .step-title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:21px; margin-bottom:8px;
+  }
+  .step-tag{
+    font-size:14.5px; color:var(--text-dim); line-height:1.5;
+  }
+  .step-route{
+    display:inline-block; margin-top:12px;
+    font-family:var(--font-mono); font-size:12px;
+    color:var(--text-faint);
+    background:color-mix(in srgb, var(--text) 6%, transparent);
+    padding:4px 10px; border-radius:6px;
+    border:1px solid var(--border-soft);
+  }
+
+  .go-btn{
+    display:flex; align-items:center; gap:9px;
+    background:var(--chip);
+    color:var(--chip-text);
+    font-family:var(--font-body); font-weight:600; font-size:14px;
+    padding:13px 22px;
+    border-radius:12px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:.2s;
+    flex-shrink:0;
+  }
+  [dir="rtl"] .go-btn{font-family:var(--font-body-ar);}
+  .go-btn:hover{transform:scale(1.035); box-shadow:0 8px 24px -8px var(--amber);}
+  .go-btn svg{width:15px;height:15px; transition:.2s;}
+  [dir="rtl"] .go-btn svg{ transform:scaleX(-1); }
+  .go-btn:hover svg{transform:translateX(3px);}
+  [dir="rtl"] .go-btn:hover svg{transform:scaleX(-1) translateX(3px);}
+
+  .badge-focus{
+    display:inline-block; margin-inline-start:10px;
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em;
+    color:var(--amber); border:1px solid color-mix(in srgb, var(--amber) 45%, transparent);
+    padding:2px 8px; border-radius:999px; vertical-align:middle;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:60px 6vw 50px;
+    border-top:1px solid var(--border-soft);
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;
+  }
+  footer .fl{font-size:13px; color:var(--text-faint);}
+  footer .fr{font-family:var(--font-mono); font-size:12px; color:var(--text-faint);}
+
+  @media(max-width:720px){
+    .step{grid-template-columns:44px 1fr; gap:16px;}
+    [dir="rtl"] .step{grid-template-columns:1fr 44px;}
+    .step-num{width:44px;height:44px;font-size:12px;}
+    .spine-line{left:21px;}
+    [dir="rtl"] .spine-line{right:21px;}
+    .card{padding:22px;}
+    .go-btn{width:100%; justify-content:center;}
+    .hero-meta{gap:24px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .eyebrow .dot{animation:none;}
+    *{transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M20 3C15 3 12 7 12 11.5C12 15 14 16.5 14 19V33C14 35.5 16.5 37 20 37C23.5 37 26 35.5 26 33V19C26 16.5 28 15 28 11.5C28 7 25 3 20 3Z" fill="currentColor" opacity="0.95"/>
+      <path d="M8 11C8 11 11 8.5 20 8.5C29 8.5 32 11 32 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span class="logo-word" id="brandWord">I-SENSE<span>.</span> V3</span>
+  </div>
+  <div class="controls">
+    <button class="ctrl-btn" id="themeToggle" type="button">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <span id="themeLabel">Mode clair</span>
+    </button>
+    <button class="ctrl-btn" id="langToggle" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <span id="langLabel">العربية</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span><span id="eyebrowTxt">MIGRATION V2 → V3 · EN PRODUCTION</span></div>
+  <h1 id="heroTitle">Le signal, <span class="accent">capté</span> partout.</h1>
+  <p class="hero-sub" id="heroSub">Neuf zones du parcours actif ont été repensées et redéployées sur i‑sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.</p>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="num">09</div><div class="lbl" id="metaPages">pages livrées</div></div>
+    <div class="meta-item"><div class="num">100%</div><div class="lbl" id="metaLive">en production</div></div>
+    <div class="meta-item"><div class="num">FR·EN·AR</div><div class="lbl" id="metaLang">multilingue</div></div>
+  </div>
+</section>
+
+<svg class="wave-divider" viewBox="0 0 1200 70" preserveAspectRatio="none">
+  <path d="M0,35 C 40,5 80,65 120,35 C 160,5 200,65 240,35 C 280,5 320,65 360,35 C 400,5 440,65 480,35 C 520,5 560,65 600,35 C 640,5 680,65 720,35 C 760,5 800,65 840,35 C 880,5 920,65 960,35 C1000,5 1040,65 1080,35 C1120,5 1160,65 1200,35"/>
+</svg>
+
+<section class="flow-section">
+  <div class="section-head">
+    <span class="tag" id="flowTag">PARCOURS ACTIF · 01 → 09</span>
+    <h2 id="flowTitle">Suivez le fil, du premier signal à l'administration.</h2>
+  </div>
+
+  <div class="spine-wrap">
+    <div class="spine-line"></div>
+    <div id="stepsContainer"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl" id="footerNote">I-SENSE — Plateforme de surveillance vibratoire &amp; gestion d'actifs industriels.</div>
+  <div class="fr">v3.i-sense.io</div>
+</footer>
+
+<script>
+const BASE_URL = "https://v3.i-sense.io";
+const DEMO_ASSET_ID = "AST-2049";      // <-- remplacer par un vrai assetId si besoin
+const BENI_AMIR_ID  = "beni-amir-01";  // <-- remplacer par l'ID réel du site Beni Amir
+
+const steps = [
+  {
+    route: `/v2/assets`,
+    fr:{title:"Assets Pages", tag:"Chaque actif, un signal, une vue."},
+    ar:{title:"صفحة الأصول", tag:"كل أصل، إشارة واحدة، نظرة واحدة."},
+  },
+  {
+    route: `/v2/asset-details/${DEMO_ASSET_ID}`,
+    fr:{title:"Asset Details", tag:"Le battement de cœur de chaque machine."},
+    ar:{title:"تفاصيل الأصل", tag:"نبض كل آلة، في مكان واحد."},
+  },
+  {
+    route: `/v2/asset-info-manager/${DEMO_ASSET_ID}`,
+    fr:{title:"Asset Infos", tag:"Toute la fiche technique, zéro friction."},
+    ar:{title:"معلومات الأصل", tag:"البطاقة التقنية كاملة، بلا تعقيد."},
+  },
+  {
+    route: `/v2/asset-customization/${DEMO_ASSET_ID}`,
+    fr:{title:"Asset Customisation", tag:"Votre actif, vos réglages, votre rythme."},
+    ar:{title:"تخصيص الأصل", tag:"أصلك، إعداداتك، على طريقتك."},
+  },
+  {
+    route: `/v2/admin-area/assets-family-manager`,
+    fr:{title:"Asset Family Page", tag:"Les familles d'actifs enfin réunies."},
+    ar:{title:"صفحة عائلات الأصول", tag:"عائلات الأصول أخيراً مجتمعة."},
+  },
+  {
+    route: `/v2/asset-families/create`,
+    fr:{title:"Asset Family Creation", tag:"Une nouvelle lignée en trois clics."},
+    ar:{title:"إنشاء عائلة أصول", tag:"سلالة جديدة في ثلاث نقرات."},
+  },
+  {
+    route: `/v2/asset-creation`,
+    fr:{title:"Asset Creation Workflow", tag:"De zéro à opérationnel, sans à‑coups."},
+    ar:{title:"مسار إنشاء الأصل", tag:"من الصفر إلى التشغيل، دون اهتزاز."},
+  },
+  {
+    route: `/analytics-v2/${BENI_AMIR_ID}`,
+    tag_focus:true,
+    fr:{title:"Vue Beni Amir", tag:"Le terrain, vu à travers le signal."},
+    ar:{title:"عرض بني عامر", tag:"الميدان، كما تراه الإشارة."},
+  },
+  {
+    route: `/v2/admin-area/devices_manager`,
+    tag_focus:true,
+    fr:{title:"Espace Admin — Migration design", tag:"L'arrière‑boutique fait peau neuve."},
+    ar:{title:"مساحة الإدارة — تصميم جديد", tag:"الواجهة الخلفية بحلة جديدة."},
+  },
+];
+
+const i18n = {
+  fr:{
+    dir:"ltr", lang:"fr",
+    brand:'I-SENSE<span>.</span> V3',
+    themeLight:"Mode clair", themeDark:"Mode sombre",
+    langLabel:"العربية",
+    eyebrow:"MIGRATION V2 → V3 · EN PRODUCTION",
+    heroTitleA:"Le signal, ", heroTitleB:"capté", heroTitleC:" partout.",
+    heroSub:"Neuf zones du parcours actif ont été repensées et redéployées sur v3.i-sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.",
+    metaPages:"pages livrées", metaLive:"en production", metaLang:"multilingue",
+    flowTag:"PARCOURS ACTIF · 01 → 09",
+    flowTitle:"Suivez le fil, du premier signal à l'administration.",
+    open:"Voir la page",
+    focus:"FOCUS",
+    footer:"I-SENSE — Plateforme de surveillance vibratoire &amp; gestion d'actifs industriels.",
+  },
+  ar:{
+    dir:"rtl", lang:"ar",
+    brand:'<span>.</span> V3 آي‑سنس',
+    themeLight:"الوضع الفاتح", themeDark:"الوضع الداكن",
+    langLabel:"Français",
+    eyebrow:"الترحيل V2 ← V3 · قيد التشغيل",
+    heroTitleA:"الإشارة، ", heroTitleB:"ملتقطة", heroTitleC:" في كل مكان.",
+    heroSub:"تمت إعادة تصميم تسع مناطق من مسار الأصول ونشرها على v3.i-sense.io. كل بطاقة تقود مباشرة إلى الصفحة الحقيقية — انقر، فالواجهة تتحدث عن نفسها.",
+    metaPages:"صفحة منجزة", metaLive:"قيد التشغيل", metaLang:"متعدد اللغات",
+    flowTag:"مسار الأصول · 01 ← 09",
+    flowTitle:"تابع الخيط، من أول إشارة إلى لوحة الإدارة.",
+    open:"فتح الصفحة",
+    focus:"محور",
+    footer:"آي‑سنس — منصة مراقبة الاهتزاز وإدارة الأصول الصناعية.",
+  }
+};
+
+let state = { theme:"dark", lang:"fr" };
+
+function renderSteps(lang){
+  const container = document.getElementById('stepsContainer');
+  container.innerHTML = "";
+  steps.forEach((s, idx) => {
+    const t = s[lang];
+    const num = String(idx+1).padStart(2,'0');
+    const el = document.createElement('div');
+    el.className = 'step';
+    el.innerHTML = `
+      <div class="step-num">${num}</div>
+      <div class="card">
+        <div class="card-left">
+          <div class="step-title">${t.title}${s.tag_focus ? `<span class="badge-focus">${i18n[lang].focus}</span>` : ''}</div>
+          <div class="step-tag">${t.tag}</div>
+          <span class="step-route">${s.route}</span>
+        </div>
+        <a class="go-btn" href="${BASE_URL}${s.route}" target="_blank" rel="noopener">
+          <span>${i18n[lang].open}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function applyLang(lang){
+  const t = i18n[lang];
+  document.documentElement.setAttribute('lang', t.lang);
+  document.documentElement.setAttribute('dir', t.dir);
+  document.getElementById('brandWord').innerHTML = t.brand;
+  document.getElementById('langLabel').textContent = t.langLabel;
+  document.getElementById('eyebrowTxt').textContent = t.eyebrow;
+  document.getElementById('heroTitle').innerHTML = `${t.heroTitleA}<span class="accent">${t.heroTitleB}</span>${t.heroTitleC}`;
+  document.getElementById('heroSub').textContent = t.heroSub;
+  document.getElementById('metaPages').textContent = t.metaPages;
+  document.getElementById('metaLive').textContent = t.metaLive;
+  document.getElementById('metaLang').textContent = t.metaLang;
+  document.getElementById('flowTag').textContent = t.flowTag;
+  document.getElementById('flowTitle').textContent = t.flowTitle;
+  document.getElementById('footerNote').innerHTML = t.footer;
+  document.getElementById('themeLabel').textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
+  renderSteps(lang);
+}
+
+function applyTheme(theme){
+  document.body.setAttribute('data-theme', theme);
+  const t = i18n[state.lang];
+  document.getElementById('themeLabel').textContent = theme === 'dark' ? t.themeLight : t.themeDark;
+  const icon = document.getElementById('themeIcon');
+  icon.innerHTML = theme === 'dark'
+    ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+    : '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/>';
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(state.theme);
+});
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  state.lang = state.lang === 'fr' ? 'ar' : 'fr';
+  applyLang(state.lang);
+});
+
+applyLang('fr');
+applyTheme('dark');
+</script>
+
+</body>
+</html>
