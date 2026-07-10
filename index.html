@@ -426,6 +426,62 @@
     color:var(--cyan); margin-top:10px;
   }
 
+  /* ---------- what's next ---------- */
+  .next-section{
+    padding:10px 6vw 12vh;
+    border-top:1px solid var(--border-soft);
+  }
+  .next-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
+    gap:14px;
+  }
+  .next-card{
+    background:color-mix(in srgb, var(--amber) 5%, var(--surface));
+    border:1px dashed color-mix(in srgb, var(--amber) 35%, var(--border));
+    border-radius:var(--radius);
+    padding:24px 24px 22px;
+    transition:.25s;
+    position:relative;
+    overflow:hidden;
+  }
+  .next-card::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, color-mix(in srgb, var(--amber) 8%, transparent), transparent 55%);
+    pointer-events:none;
+  }
+  .next-card:hover{
+    border-color:color-mix(in srgb, var(--amber) 55%, var(--border));
+    transform:translateY(-2px);
+  }
+  .next-card.is-more{
+    display:flex; align-items:center; justify-content:center;
+    min-height:140px;
+    border-style:dotted;
+    opacity:.85;
+  }
+  .next-card-inner{position:relative; z-index:1;}
+  .next-status{
+    display:inline-block;
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em;
+    color:var(--amber);
+    border:1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+    padding:3px 9px; border-radius:999px;
+    margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .next-title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:18px; margin-bottom:8px;
+  }
+  .next-tag{font-size:14px; color:var(--text-dim); line-height:1.5;}
+  .next-more-dots{
+    font-family:var(--font-display); font-weight:700;
+    font-size:42px; letter-spacing:.2em;
+    color:var(--amber); opacity:.7;
+  }
+
   .lang-switch{display:flex; gap:4px;}
   .lang-opt{
     background:transparent; border:1px solid transparent;
@@ -527,6 +583,15 @@
   </div>
 </section>
 
+<section class="next-section">
+  <div class="section-head">
+    <span class="tag" id="nextTag">ROADMAP · WHAT'S NEXT</span>
+    <h2 id="nextTitle">What's on the horizon.</h2>
+    <p class="hero-sub" id="nextSub" style="margin-top:16px; max-width:52ch;">The migration continues — here are the next priorities on the V3 design track.</p>
+  </div>
+  <div class="next-grid" id="nextContainer"></div>
+</section>
+
 <footer>
   <div class="fl" id="footerNote">I-SENSE — Vibration monitoring &amp; industrial asset management platform.</div>
   <div class="fr">v3.i-sense.io</div>
@@ -584,7 +649,7 @@ const steps = [
     ar:{title:"مسار إنشاء الأصل", tag:"من الصفر إلى التشغيل، دون اهتزاز."},
   },
   {
-    route: `/analytics-v2/${BENI_AMIR_ID}`,
+    route: ` https://khribgatest101.ocpms.net`,
     tag_focus:true,
     fr:{title:"Vue Beni Amir", tag:"Le terrain, vu à travers le signal."},
     en:{title:"Beni Amir View", tag:"The field, seen through the signal."},
@@ -697,6 +762,30 @@ const adminSteps = [
   },
 ];
 
+const nextSteps = [
+  {
+    fr:{title:"Personnalisation du Dashboard", tag:"Widgets, KPIs et mise en page sur mesure."},
+    en:{title:"Dashboard Customisation", tag:"Custom widgets, KPIs and tailored layouts."},
+    ar:{title:"تخصيص لوحة التحكم", tag:"ودجات ومؤشرات وتخطيط مخصص."},
+  },
+  {
+    fr:{title:"Personnalisation Asset Details", tag:"Fiche actif adaptable selon le contexte métier."},
+    en:{title:"Asset Detail Customisation", tag:"Context-aware asset detail views."},
+    ar:{title:"تخصيص تفاصيل الأصل", tag:"عرض تفاصيل الأصل حسب السياق."},
+  },
+  {
+    fr:{title:"Compléter 5 pages Espace Admin", tag:"Finaliser les dernières pages admin en migration design."},
+    en:{title:"Complete 5 Admin Area Pages", tag:"Finish the remaining admin pages in the new design."},
+    ar:{title:"إكمال 5 صفحات مساحة الإدارة", tag:"إنهاء صفحات الإدارة المتبقية بالتصميم الجديد."},
+  },
+  {
+    more:true,
+    fr:{title:"Et bien plus…", tag:"Nouvelles zones, workflows et modules à venir."},
+    en:{title:"And more…", tag:"New areas, workflows and modules coming soon."},
+    ar:{title:"والمزيد…", tag:"مناطق ومسارات ووحدات جديدة قريباً."},
+  },
+];
+
 const i18n = {
   fr:{
     dir:"ltr", lang:"fr",
@@ -725,6 +814,10 @@ const i18n = {
     loginLabel:"Mot de passe",
     loginBtn:"Accéder au rapport",
     loginError:"Mot de passe incorrect. Réessayez.",
+    nextTag:"FEUILLE DE ROUTE · À VENIR",
+    nextTitle:"Prochaines étapes.",
+    nextSub:"La migration continue — voici les prochaines priorités sur la piste design V3.",
+    nextStatus:"À venir",
   },
   en:{
     dir:"ltr", lang:"en",
@@ -753,6 +846,10 @@ const i18n = {
     loginLabel:"Password",
     loginBtn:"Access report",
     loginError:"Incorrect password. Please try again.",
+    nextTag:"ROADMAP · WHAT'S NEXT",
+    nextTitle:"What's on the horizon.",
+    nextSub:"The migration continues — here are the next priorities on the V3 design track.",
+    nextStatus:"Up next",
   },
   ar:{
     dir:"rtl", lang:"ar",
@@ -781,6 +878,10 @@ const i18n = {
     loginLabel:"كلمة المرور",
     loginBtn:"الدخول إلى التقرير",
     loginError:"كلمة المرور غير صحيحة. حاول مرة أخرى.",
+    nextTag:"خارطة الطريق · القادم",
+    nextTitle:"ما التالي؟",
+    nextSub:"يستمر الترحيل — إليك الأولويات القادمة على مسار تصميم V3.",
+    nextStatus:"قريباً",
   }
 };
 
@@ -874,6 +975,34 @@ function renderSteps(lang){
   document.getElementById('flowTag').textContent = flowTags[lang];
 }
 
+function renderNextSteps(lang){
+  const t = i18n[lang];
+  const container = document.getElementById('nextContainer');
+  container.innerHTML = nextSteps.map((item) => {
+    const itemT = item[lang];
+    if (item.more) {
+      return `
+        <div class="next-card is-more">
+          <div class="next-card-inner" style="text-align:center;">
+            <div class="next-more-dots">···</div>
+            <div class="next-title" style="margin-top:8px;">${itemT.title}</div>
+            <div class="next-tag">${itemT.tag}</div>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="next-card">
+        <div class="next-card-inner">
+          <span class="next-status">${t.nextStatus}</span>
+          <div class="next-title">${itemT.title}</div>
+          <div class="next-tag">${itemT.tag}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
 function applyLang(lang){
   const t = i18n[lang];
   state.lang = lang;
@@ -894,6 +1023,9 @@ function applyLang(lang){
   document.getElementById('metaCustomNum').textContent = t.metaCustomNum;
   document.getElementById('metaCustomSection').textContent = t.metaCustomSection;
   document.getElementById('flowTitle').textContent = t.flowTitle;
+  document.getElementById('nextTag').textContent = t.nextTag;
+  document.getElementById('nextTitle').textContent = t.nextTitle;
+  document.getElementById('nextSub').textContent = t.nextSub;
   document.getElementById('footerNote').innerHTML = t.footer;
   document.getElementById('themeLabel').textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
   document.querySelectorAll('.lang-opt').forEach(btn => {
@@ -901,6 +1033,7 @@ function applyLang(lang){
   });
   applyLoginLang(lang);
   renderSteps(lang);
+  renderNextSteps(lang);
 }
 
 function applyTheme(theme){
