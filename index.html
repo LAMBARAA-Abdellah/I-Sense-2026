@@ -281,10 +281,145 @@
     .eyebrow .dot{animation:none;}
     *{transition-duration:.01ms !important;}
   }
+
+  /* ---------- login gate ---------- */
+  .login-gate{
+    position:fixed; inset:0; z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    background:
+      radial-gradient(ellipse 900px 600px at 20% 0%, var(--bg-2), transparent 55%),
+      linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  }
+  .login-gate.hidden{display:none;}
+  .login-card{
+    width:min(420px, 100%);
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:38px 34px 32px;
+    box-shadow:0 24px 80px -20px rgba(0,0,0,.45);
+  }
+  .login-brand{
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:28px;
+  }
+  .login-brand svg{width:28px;height:28px;}
+  .login-brand span{font-family:var(--font-display); font-weight:700; font-size:18px;}
+  .login-brand span em{color:var(--amber); font-style:normal;}
+  .login-eyebrow{
+    font-family:var(--font-mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--cyan); margin-bottom:10px;
+  }
+  .login-title{
+    font-family:var(--font-display); font-weight:700;
+    font-size:24px; margin-bottom:8px;
+  }
+  .login-sub{font-size:14.5px; color:var(--text-dim); line-height:1.55; margin-bottom:26px;}
+  .login-field label{
+    display:block; font-size:12.5px; font-weight:500;
+    color:var(--text-dim); margin-bottom:8px;
+    text-transform:uppercase; letter-spacing:.06em;
+  }
+  .login-field input{
+    width:100%;
+    background:color-mix(in srgb, var(--text) 5%, transparent);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    color:var(--text);
+    font-family:var(--font-body); font-size:15px;
+    outline:none;
+    transition:.2s;
+  }
+  .login-field input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px color-mix(in srgb, var(--cyan) 15%, transparent);}
+  .login-error{
+    margin-top:10px; font-size:13px; color:#ff6b6b;
+    min-height:18px;
+  }
+  .login-submit{
+    width:100%; margin-top:22px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:var(--chip); color:var(--chip-text);
+    border:none; border-radius:12px;
+    padding:14px 20px;
+    font-family:var(--font-body); font-weight:600; font-size:14.5px;
+    cursor:pointer;
+    transition:.2s;
+  }
+  .login-submit:hover{transform:scale(1.02); box-shadow:0 8px 24px -8px var(--amber);}
+  .login-langs{
+    display:flex; gap:6px; margin-top:22px; justify-content:center;
+  }
+  .login-lang-btn{
+    background:transparent; border:1px solid var(--border-soft);
+    color:var(--text-faint); font-size:12px; font-weight:500;
+    padding:5px 12px; border-radius:999px; cursor:pointer;
+    transition:.2s;
+  }
+  .login-lang-btn.active, .login-lang-btn:hover{
+    color:var(--text); border-color:var(--cyan);
+    background:color-mix(in srgb, var(--cyan) 10%, transparent);
+  }
+
+  .badge-admin{
+    display:inline-block; margin-inline-start:10px;
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em;
+    color:var(--cyan); border:1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+    padding:2px 8px; border-radius:999px; vertical-align:middle;
+  }
+
+  .lang-switch{display:flex; gap:4px;}
+  .lang-opt{
+    background:transparent; border:1px solid transparent;
+    color:var(--text-faint); font-size:12px; font-weight:600;
+    padding:6px 10px; border-radius:999px; cursor:pointer;
+    transition:.2s; font-family:var(--font-body);
+  }
+  .lang-opt:hover{color:var(--text); background:var(--surface-hover);}
+  .lang-opt.active{
+    color:var(--text); background:var(--surface);
+    border-color:var(--border);
+  }
+
+  #mainContent{display:none;}
+  #mainContent.unlocked{display:block;}
 </style>
 </head>
 <body data-theme="dark">
 
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg viewBox="0 0 40 40" fill="none">
+        <path d="M20 3C15 3 12 7 12 11.5C12 15 14 16.5 14 19V33C14 35.5 16.5 37 20 37C23.5 37 26 35.5 26 33V19C26 16.5 28 15 28 11.5C28 7 25 3 20 3Z" fill="currentColor" opacity="0.95"/>
+        <path d="M8 11C8 11 11 8.5 20 8.5C29 8.5 32 11 32 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>I-SENSE<em>.</em> V3</span>
+    </div>
+    <div class="login-eyebrow" id="loginEyebrow">ACCÈS PROTÉGÉ</div>
+    <h2 class="login-title" id="loginTitle">Rapport d'avancement</h2>
+    <p class="login-sub" id="loginSub">Entrez le mot de passe pour consulter le contenu du rapport de migration.</p>
+    <form id="loginForm">
+      <div class="login-field">
+        <label for="loginPassword" id="loginLabel">Mot de passe</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </div>
+      <button class="login-submit" type="submit" id="loginBtn">
+        <span id="loginBtnTxt">Accéder au rapport</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="login-langs">
+      <button type="button" class="login-lang-btn active" data-login-lang="fr">FR</button>
+      <button type="button" class="login-lang-btn" data-login-lang="en">EN</button>
+      <button type="button" class="login-lang-btn" data-login-lang="ar">AR</button>
+    </div>
+  </div>
+</div>
+
+<div id="mainContent">
 <header class="topbar">
   <div class="brand">
     <svg viewBox="0 0 40 40" fill="none">
@@ -298,19 +433,20 @@
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       <span id="themeLabel">Mode clair</span>
     </button>
-    <button class="ctrl-btn" id="langToggle" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-      <span id="langLabel">العربية</span>
-    </button>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-opt active" type="button" data-lang="fr">FR</button>
+      <button class="lang-opt" type="button" data-lang="en">EN</button>
+      <button class="lang-opt" type="button" data-lang="ar">AR</button>
+    </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="eyebrow"><span class="dot"></span><span id="eyebrowTxt">MIGRATION V2 → V3 · EN PRODUCTION</span></div>
   <h1 id="heroTitle">Le signal, <span class="accent">capté</span> partout.</h1>
-  <p class="hero-sub" id="heroSub">Neuf zones du parcours actif ont été repensées et redéployées sur i‑sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.</p>
+  <p class="hero-sub" id="heroSub">Vingt-cinq zones du parcours actif ont été repensées et redéployées sur i‑sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.</p>
   <div class="hero-meta">
-    <div class="meta-item"><div class="num">09</div><div class="lbl" id="metaPages">pages livrées</div></div>
+    <div class="meta-item"><div class="num" id="metaPagesNum">25</div><div class="lbl" id="metaPages">pages livrées</div></div>
     <div class="meta-item"><div class="num">100%</div><div class="lbl" id="metaLive">en production</div></div>
     <div class="meta-item"><div class="num">FR·EN·AR</div><div class="lbl" id="metaLang">multilingue</div></div>
   </div>
@@ -322,7 +458,7 @@
 
 <section class="flow-section">
   <div class="section-head">
-    <span class="tag" id="flowTag">PARCOURS ACTIF · 01 → 09</span>
+    <span class="tag" id="flowTag">PARCOURS ACTIF · 01 → 25</span>
     <h2 id="flowTitle">Suivez le fil, du premier signal à l'administration.</h2>
   </div>
 
@@ -336,8 +472,11 @@
   <div class="fl" id="footerNote">I-SENSE — Plateforme de surveillance vibratoire &amp; gestion d'actifs industriels.</div>
   <div class="fr">v3.i-sense.io</div>
 </footer>
+</div>
 
 <script>
+const AUTH_KEY = "isense_v3_auth";
+const PASSWORD = "I-Sense@2026";
 const BASE_URL = "https://v3.i-sense.io";
 const DEMO_ASSET_ID = "AST-2049";      // <-- remplacer par un vrai assetId si besoin
 const BENI_AMIR_ID  = "beni-amir-01";  // <-- remplacer par l'ID réel du site Beni Amir
@@ -346,49 +485,170 @@ const steps = [
   {
     route: `/v2/assets`,
     fr:{title:"Assets Pages", tag:"Chaque actif, un signal, une vue."},
+    en:{title:"Assets Pages", tag:"Every asset, one signal, one view."},
     ar:{title:"صفحة الأصول", tag:"كل أصل، إشارة واحدة، نظرة واحدة."},
   },
   {
     route: `/v2/asset-details/${DEMO_ASSET_ID}`,
     fr:{title:"Asset Details", tag:"Le battement de cœur de chaque machine."},
+    en:{title:"Asset Details", tag:"The heartbeat of every machine."},
     ar:{title:"تفاصيل الأصل", tag:"نبض كل آلة، في مكان واحد."},
   },
   {
     route: `/v2/asset-info-manager/${DEMO_ASSET_ID}`,
     fr:{title:"Asset Infos", tag:"Toute la fiche technique, zéro friction."},
+    en:{title:"Asset Infos", tag:"Full technical sheet, zero friction."},
     ar:{title:"معلومات الأصل", tag:"البطاقة التقنية كاملة، بلا تعقيد."},
   },
   {
     route: `/v2/asset-customization/${DEMO_ASSET_ID}`,
     fr:{title:"Asset Customisation", tag:"Votre actif, vos réglages, votre rythme."},
+    en:{title:"Asset Customisation", tag:"Your asset, your settings, your pace."},
     ar:{title:"تخصيص الأصل", tag:"أصلك، إعداداتك، على طريقتك."},
   },
   {
     route: `/v2/admin-area/assets-family-manager`,
     fr:{title:"Asset Family Page", tag:"Les familles d'actifs enfin réunies."},
+    en:{title:"Asset Family Page", tag:"Asset families, finally united."},
     ar:{title:"صفحة عائلات الأصول", tag:"عائلات الأصول أخيراً مجتمعة."},
   },
   {
     route: `/v2/asset-families/create`,
     fr:{title:"Asset Family Creation", tag:"Une nouvelle lignée en trois clics."},
+    en:{title:"Asset Family Creation", tag:"A new lineage in three clicks."},
     ar:{title:"إنشاء عائلة أصول", tag:"سلالة جديدة في ثلاث نقرات."},
   },
   {
     route: `/v2/asset-creation`,
     fr:{title:"Asset Creation Workflow", tag:"De zéro à opérationnel, sans à‑coups."},
+    en:{title:"Asset Creation Workflow", tag:"From zero to operational, smoothly."},
     ar:{title:"مسار إنشاء الأصل", tag:"من الصفر إلى التشغيل، دون اهتزاز."},
   },
   {
     route: `/analytics-v2/${BENI_AMIR_ID}`,
     tag_focus:true,
     fr:{title:"Vue Beni Amir", tag:"Le terrain, vu à travers le signal."},
+    en:{title:"Beni Amir View", tag:"The field, seen through the signal."},
     ar:{title:"عرض بني عامر", tag:"الميدان، كما تراه الإشارة."},
   },
   {
+    route: `/v2/admin-area/automated_emails`,
+    admin:true,
+    fr:{title:"Automated Emails V2", tag:"Espace Admin — emails automatisés."},
+    en:{title:"Automated Emails V2", tag:"Admin area — automated emails."},
+    ar:{title:"البريد الآلي V2", tag:"مساحة الإدارة — رسائل آلية."},
+  },
+  {
+    route: `/v2/admin-area/vibox-diagnosis-config`,
+    admin:true,
+    fr:{title:"VIBOX Diagnosis Config V2", tag:"Configuration du diagnostic VIBOX."},
+    en:{title:"VIBOX Diagnosis Config V2", tag:"VIBOX diagnosis configuration."},
+    ar:{title:"إعداد تشخيص VIBOX V2", tag:"تكوين تشخيص VIBOX."},
+  },
+  {
     route: `/v2/admin-area/devices_manager`,
-    tag_focus:true,
-    fr:{title:"Espace Admin — Migration design", tag:"L'arrière‑boutique fait peau neuve."},
-    ar:{title:"مساحة الإدارة — تصميم جديد", tag:"الواجهة الخلفية بحلة جديدة."},
+    admin:true,
+    fr:{title:"Devices Manager V2", tag:"Gestion des appareils connectés."},
+    en:{title:"Devices Manager V2", tag:"Connected devices management."},
+    ar:{title:"مدير الأجهزة V2", tag:"إدارة الأجهزة المتصلة."},
+  },
+  {
+    route: `/v2/admin-area/mobivib-authorized`,
+    admin:true,
+    fr:{title:"Mobivib Authorized V2", tag:"Autorisations Mobivib centralisées."},
+    en:{title:"Mobivib Authorized V2", tag:"Centralized Mobivib authorizations."},
+    ar:{title:"Mobivib المصرّح V2", tag:"تفويضات Mobivib المركزية."},
+  },
+  {
+    route: `/v2/admin-area/acquisition-config`,
+    admin:true,
+    fr:{title:"Acquisition Config V2", tag:"Paramètres d'acquisition des signaux."},
+    en:{title:"Acquisition Config V2", tag:"Signal acquisition settings."},
+    ar:{title:"إعداد الاكتساب V2", tag:"إعدادات اكتساب الإشارات."},
+  },
+  {
+    route: `/v2/admin-area/groups_manager`,
+    admin:true,
+    fr:{title:"Groups Manager V2", tag:"Groupes d'actifs, unifiés."},
+    en:{title:"Groups Manager V2", tag:"Asset groups, unified."},
+    ar:{title:"مدير المجموعات V2", tag:"مجموعات الأصول، موحّدة."},
+  },
+  {
+    route: `/v2/admin-area/grandeurs-manager`,
+    admin:true,
+    fr:{title:"Grandeurs Manager V2", tag:"Grandeurs physiques et métriques."},
+    en:{title:"Grandeurs Manager V2", tag:"Physical quantities and metrics."},
+    ar:{title:"مدير الكميات V2", tag:"الكميات الفيزيائية والمقاييس."},
+  },
+  {
+    route: `/v2/admin-area/SIM-card-manager`,
+    admin:true,
+    fr:{title:"SIM Card Manager V2", tag:"Inventaire des cartes SIM."},
+    en:{title:"SIM Card Manager V2", tag:"SIM card inventory."},
+    ar:{title:"مدير بطاقات SIM V2", tag:"جرد بطاقات SIM."},
+  },
+  {
+    route: `/v2/admin-area/SIM-card-assignment`,
+    admin:true,
+    fr:{title:"SIM Card Assignment V2", tag:"Affectation SIM aux appareils."},
+    en:{title:"SIM Card Assignment V2", tag:"SIM assignment to devices."},
+    ar:{title:"تعيين بطاقات SIM V2", tag:"تعيين SIM للأجهزة."},
+  },
+  {
+    route: `/v2/admin-area/areas-manager`,
+    admin:true,
+    fr:{title:"Areas Manager V2", tag:"Zones et entités du parc."},
+    en:{title:"Areas Manager V2", tag:"Site zones and entities."},
+    ar:{title:"مدير المناطق V2", tag:"مناطق وكيانات الموقع."},
+  },
+  {
+    route: `/v2/admin-area/patch-notes`,
+    admin:true,
+    fr:{title:"Patch Notes V2", tag:"Historique des mises à jour."},
+    en:{title:"Patch Notes V2", tag:"Release notes and updates."},
+    ar:{title:"ملاحظات التحديث V2", tag:"سجل التحديثات والإصدارات."},
+  },
+  {
+    route: `/v2/admin-area/companies-list`,
+    admin:true,
+    fr:{title:"Companies List V2", tag:"Répertoire des entreprises."},
+    en:{title:"Companies List V2", tag:"Company directory."},
+    ar:{title:"قائمة الشركات V2", tag:"دليل الشركات."},
+  },
+  {
+    route: `/v2/admin-area/company-manager`,
+    admin:true,
+    fr:{title:"Company Manager V2", tag:"Gestion détaillée des sociétés."},
+    en:{title:"Company Manager V2", tag:"Detailed company management."},
+    ar:{title:"مدير الشركات V2", tag:"إدارة تفصيلية للشركات."},
+  },
+  {
+    route: `/v2/admin-area/email-history`,
+    admin:true,
+    fr:{title:"Email History V2", tag:"Journal des envois email."},
+    en:{title:"Email History V2", tag:"Email delivery log."},
+    ar:{title:"سجل البريد V2", tag:"سجل إرسال الرسائل."},
+  },
+  {
+    route: `/v2/admin-area/user-activity`,
+    admin:true,
+    fr:{title:"User Activity V2", tag:"Traçabilité des actions utilisateurs."},
+    en:{title:"User Activity V2", tag:"User action audit trail."},
+    ar:{title:"نشاط المستخدم V2", tag:"تتبع إجراءات المستخدمين."},
+  },
+  {
+    route: `/v2/admin-area/recomendations_manager`,
+    admin:true,
+    fr:{title:"Recommendations Manager V2", tag:"Recommandations et alertes."},
+    en:{title:"Recommendations Manager V2", tag:"Recommendations and alerts."},
+    ar:{title:"مدير التوصيات V2", tag:"التوصيات والتنبيهات."},
+  },
+  {
+    route: `/v2/vibox-diagnosis`,
+    admin:true,
+    fr:{title:"VIBOX Diagnosis V2", tag:"Diagnostic VIBOX hors ligne et historique."},
+    en:{title:"VIBOX Diagnosis V2", tag:"Offline VIBOX diagnosis and history."},
+    ar:{title:"تشخيص VIBOX V2", tag:"تشخيص VIBOX دون اتصال والسجل."},
   },
 ];
 
@@ -397,49 +657,103 @@ const i18n = {
     dir:"ltr", lang:"fr",
     brand:'I-SENSE<span>.</span> V3',
     themeLight:"Mode clair", themeDark:"Mode sombre",
-    langLabel:"العربية",
     eyebrow:"MIGRATION V2 → V3 · EN PRODUCTION",
     heroTitleA:"Le signal, ", heroTitleB:"capté", heroTitleC:" partout.",
-    heroSub:"Neuf zones du parcours actif ont été repensées et redéployées sur v3.i-sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.",
+    heroSub:"Vingt-cinq zones du parcours actif ont été repensées et redéployées sur v3.i-sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.",
     metaPages:"pages livrées", metaLive:"en production", metaLang:"multilingue",
-    flowTag:"PARCOURS ACTIF · 01 → 09",
+    flowTag:"PARCOURS ACTIF · 01 → 25",
     flowTitle:"Suivez le fil, du premier signal à l'administration.",
     open:"Voir la page",
     focus:"FOCUS",
+    admin:"ADMIN",
     footer:"I-SENSE — Plateforme de surveillance vibratoire &amp; gestion d'actifs industriels.",
+    loginEyebrow:"ACCÈS PROTÉGÉ",
+    loginTitle:"Rapport d'avancement",
+    loginSub:"Entrez le mot de passe pour consulter le contenu du rapport de migration.",
+    loginLabel:"Mot de passe",
+    loginBtn:"Accéder au rapport",
+    loginError:"Mot de passe incorrect. Réessayez.",
+  },
+  en:{
+    dir:"ltr", lang:"en",
+    brand:'I-SENSE<span>.</span> V3',
+    themeLight:"Light mode", themeDark:"Dark mode",
+    eyebrow:"V2 → V3 MIGRATION · IN PRODUCTION",
+    heroTitleA:"The signal, ", heroTitleB:"captured", heroTitleC:" everywhere.",
+    heroSub:"Twenty-five active journey zones have been redesigned and redeployed on v3.i-sense.io. Each card links directly to the live page — click and let the interface speak for itself.",
+    metaPages:"pages delivered", metaLive:"in production", metaLang:"multilingual",
+    flowTag:"ACTIVE JOURNEY · 01 → 25",
+    flowTitle:"Follow the thread, from the first signal to administration.",
+    open:"Open page",
+    focus:"FOCUS",
+    admin:"ADMIN",
+    footer:"I-SENSE — Vibration monitoring &amp; industrial asset management platform.",
+    loginEyebrow:"PROTECTED ACCESS",
+    loginTitle:"Progress report",
+    loginSub:"Enter the password to view the migration report content.",
+    loginLabel:"Password",
+    loginBtn:"Access report",
+    loginError:"Incorrect password. Please try again.",
   },
   ar:{
     dir:"rtl", lang:"ar",
     brand:'<span>.</span> V3 آي‑سنس',
     themeLight:"الوضع الفاتح", themeDark:"الوضع الداكن",
-    langLabel:"Français",
     eyebrow:"الترحيل V2 ← V3 · قيد التشغيل",
     heroTitleA:"الإشارة، ", heroTitleB:"ملتقطة", heroTitleC:" في كل مكان.",
-    heroSub:"تمت إعادة تصميم تسع مناطق من مسار الأصول ونشرها على v3.i-sense.io. كل بطاقة تقود مباشرة إلى الصفحة الحقيقية — انقر، فالواجهة تتحدث عن نفسها.",
+    heroSub:"تمت إعادة تصميم خمس وعشرين منطقة من مسار الأصول ونشرها على v3.i-sense.io. كل بطاقة تقود مباشرة إلى الصفحة الحقيقية — انقر، فالواجهة تتحدث عن نفسها.",
     metaPages:"صفحة منجزة", metaLive:"قيد التشغيل", metaLang:"متعدد اللغات",
-    flowTag:"مسار الأصول · 01 ← 09",
+    flowTag:"مسار الأصول · 01 ← 25",
     flowTitle:"تابع الخيط، من أول إشارة إلى لوحة الإدارة.",
     open:"فتح الصفحة",
     focus:"محور",
+    admin:"إدارة",
     footer:"آي‑سنس — منصة مراقبة الاهتزاز وإدارة الأصول الصناعية.",
+    loginEyebrow:"وصول محمي",
+    loginTitle:"تقرير التقدم",
+    loginSub:"أدخل كلمة المرور لعرض محتوى تقرير الترحيل.",
+    loginLabel:"كلمة المرور",
+    loginBtn:"الدخول إلى التقرير",
+    loginError:"كلمة المرور غير صحيحة. حاول مرة أخرى.",
   }
 };
 
 let state = { theme:"dark", lang:"fr" };
 
+function unlockApp(){
+  document.getElementById('loginGate').classList.add('hidden');
+  document.getElementById('mainContent').classList.add('unlocked');
+}
+
+function applyLoginLang(lang){
+  const t = i18n[lang];
+  document.getElementById('loginEyebrow').textContent = t.loginEyebrow;
+  document.getElementById('loginTitle').textContent = t.loginTitle;
+  document.getElementById('loginSub').textContent = t.loginSub;
+  document.getElementById('loginLabel').textContent = t.loginLabel;
+  document.getElementById('loginBtnTxt').textContent = t.loginBtn;
+  document.querySelectorAll('[data-login-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.loginLang === lang);
+  });
+}
+
 function renderSteps(lang){
   const container = document.getElementById('stepsContainer');
   container.innerHTML = "";
+  const total = String(steps.length).padStart(2, '0');
   steps.forEach((s, idx) => {
     const t = s[lang];
     const num = String(idx+1).padStart(2,'0');
+    let badge = '';
+    if (s.tag_focus) badge = `<span class="badge-focus">${i18n[lang].focus}</span>`;
+    else if (s.admin) badge = `<span class="badge-admin">${i18n[lang].admin}</span>`;
     const el = document.createElement('div');
     el.className = 'step';
     el.innerHTML = `
       <div class="step-num">${num}</div>
       <div class="card">
         <div class="card-left">
-          <div class="step-title">${t.title}${s.tag_focus ? `<span class="badge-focus">${i18n[lang].focus}</span>` : ''}</div>
+          <div class="step-title">${t.title}${badge}</div>
           <div class="step-tag">${t.tag}</div>
           <span class="step-route">${s.route}</span>
         </div>
@@ -451,24 +765,34 @@ function renderSteps(lang){
     `;
     container.appendChild(el);
   });
+  document.getElementById('metaPagesNum').textContent = total;
+  const flowTags = {
+    fr: `PARCOURS ACTIF · 01 → ${total}`,
+    en: `ACTIVE JOURNEY · 01 → ${total}`,
+    ar: `مسار الأصول · 01 ← ${total}`,
+  };
+  document.getElementById('flowTag').textContent = flowTags[lang];
 }
 
 function applyLang(lang){
   const t = i18n[lang];
+  state.lang = lang;
   document.documentElement.setAttribute('lang', t.lang);
   document.documentElement.setAttribute('dir', t.dir);
   document.getElementById('brandWord').innerHTML = t.brand;
-  document.getElementById('langLabel').textContent = t.langLabel;
   document.getElementById('eyebrowTxt').textContent = t.eyebrow;
   document.getElementById('heroTitle').innerHTML = `${t.heroTitleA}<span class="accent">${t.heroTitleB}</span>${t.heroTitleC}`;
   document.getElementById('heroSub').textContent = t.heroSub;
   document.getElementById('metaPages').textContent = t.metaPages;
   document.getElementById('metaLive').textContent = t.metaLive;
   document.getElementById('metaLang').textContent = t.metaLang;
-  document.getElementById('flowTag').textContent = t.flowTag;
   document.getElementById('flowTitle').textContent = t.flowTitle;
   document.getElementById('footerNote').innerHTML = t.footer;
   document.getElementById('themeLabel').textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
+  document.querySelectorAll('.lang-opt').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  applyLoginLang(lang);
   renderSteps(lang);
 }
 
@@ -487,10 +811,34 @@ document.getElementById('themeToggle').addEventListener('click', () => {
   applyTheme(state.theme);
 });
 
-document.getElementById('langToggle').addEventListener('click', () => {
-  state.lang = state.lang === 'fr' ? 'ar' : 'fr';
-  applyLang(state.lang);
+document.querySelectorAll('.lang-opt').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
 });
+
+document.querySelectorAll('[data-login-lang]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    applyLang(btn.dataset.loginLang);
+    applyLoginLang(btn.dataset.loginLang);
+  });
+});
+
+document.getElementById('loginForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('loginPassword');
+  const error = document.getElementById('loginError');
+  if (input.value === PASSWORD) {
+    sessionStorage.setItem(AUTH_KEY, '1');
+    error.textContent = '';
+    unlockApp();
+  } else {
+    error.textContent = i18n[state.lang].loginError;
+    input.select();
+  }
+});
+
+if (sessionStorage.getItem(AUTH_KEY) === '1') {
+  unlockApp();
+}
 
 applyLang('fr');
 applyTheme('dark');
