@@ -557,11 +557,11 @@
 <section class="hero">
   <div class="eyebrow"><span class="dot"></span><span id="eyebrowTxt">V3 MIGRATION · DESIGN</span></div>
   <h1 id="heroTitle">The signal, <span class="accent">captured</span> everywhere.</h1>
-  <p class="hero-sub" id="heroSub">Twenty-five pages across the active journey have been redesigned and redeployed on v3.i-sense.io. Each card links directly to the live page — click and let the interface speak for itself.</p>
+  <p class="hero-sub" id="heroSub">Twenty-six pages across the active journey have been redesigned and redeployed on v3.i-sense.io. Each card links directly to the live page — click and let the interface speak for itself.</p>
   <div class="hero-meta">
-    <div class="meta-item"><div class="num" id="metaPagesNum">25</div><div class="lbl" id="metaPages">pages delivered</div></div>
+    <div class="meta-item"><div class="num" id="metaPagesNum">26</div><div class="lbl" id="metaPages">pages delivered</div></div>
     <div class="meta-item"><div class="num">100%</div><div class="lbl" id="metaLive">in production</div></div>
-    <div class="meta-item"><div class="num" id="metaLangCode">FR·EN·AR</div><div class="lbl" id="metaLang">multilingual</div></div>
+    <div class="meta-item"><div class="num" id="metaLangCode">FR·EN·AR.ES</div><div class="lbl" id="metaLang">multilingual</div></div>
     <div class="meta-item"><div class="num" id="metaDarkModeNum">Dark Mode</div><div class="lbl" id="metaDarkMode">theme support</div></div>
     <div class="meta-item"><div class="num" id="metaCustomNum">Customization</div><div class="lbl" id="metaCustomSection">custom sections</div></div>
   </div>
@@ -573,7 +573,7 @@
 
 <section class="flow-section">
   <div class="section-head">
-    <span class="tag" id="flowTag">ACTIVE JOURNEY · 01 → 09</span>
+    <span class="tag" id="flowTag">ACTIVE JOURNEY · 01 → 10</span>
     <h2 id="flowTitle">Follow the thread, from the first signal to administration.</h2>
   </div>
 
@@ -602,58 +602,64 @@
 const AUTH_KEY = "isense_v3_auth";
 const PASSWORD = "I-Sense@2026";
 const BASE_URL = "https://v3.i-sense.io";
-const DEMO_ASSET_ID = "AST-2049";      // <-- remplacer par un vrai assetId si besoin
+const DEMO_ASSET_ID = "1";      // <-- remplacer par un vrai assetId si besoin
 const BENI_AMIR_ID  = "beni-amir-01";  // <-- remplacer par l'ID réel du site Beni Amir
 
 const steps = [
   {
+    route: `/v2/dashboard`,
+    fr:{title:"Dashboard"},
+    en:{title:"Dashboard"},
+    ar:{title:"لوحة التحكم"},
+  },
+  {
     route: `/v2/assets`,
-    fr:{title:"Assets Pages", tag:"Chaque actif, un signal, une vue."},
-    en:{title:"Assets Pages", tag:"Every asset, one signal, one view."},
-    ar:{title:"صفحة الأصول", tag:"كل أصل، إشارة واحدة، نظرة واحدة."},
+    fr:{title:"Assets Pages"},
+    en:{title:"Assets Pages"},
+    ar:{title:"صفحة الأصول"},
   },
   {
     route: `/v2/asset-details/${DEMO_ASSET_ID}`,
-    fr:{title:"Asset Details", tag:"Le battement de cœur de chaque machine."},
-    en:{title:"Asset Details", tag:"The heartbeat of every machine."},
-    ar:{title:"تفاصيل الأصل", tag:"نبض كل آلة، في مكان واحد."},
+    fr:{title:"Asset Details"},
+    en:{title:"Asset Details"},
+    ar:{title:"تفاصيل الأصل"},
   },
   {
     route: `/v2/asset-info-manager/${DEMO_ASSET_ID}`,
-    fr:{title:"Asset Infos", tag:"Toute la fiche technique, zéro friction."},
-    en:{title:"Asset Infos", tag:"Full technical sheet, zero friction."},
-    ar:{title:"معلومات الأصل", tag:"البطاقة التقنية كاملة، بلا تعقيد."},
+    fr:{title:"Asset Infos"},
+    en:{title:"Asset Infos"},
+    ar:{title:"معلومات الأصل"},
   },
   {
     route: `/v2/asset-customization/${DEMO_ASSET_ID}`,
-    fr:{title:"Asset Customisation", tag:"Votre actif, vos réglages, votre rythme."},
-    en:{title:"Asset Customisation", tag:"Your asset, your settings, your pace."},
-    ar:{title:"تخصيص الأصل", tag:"أصلك، إعداداتك، على طريقتك."},
+    fr:{title:"Asset Customisation"},
+    en:{title:"Asset Customisation"},
+    ar:{title:"تخصيص الأصل"},
   },
   {
     route: `/v2/admin-area/assets-family-manager`,
-    fr:{title:"Asset Family Page", tag:"Les familles d'actifs enfin réunies."},
-    en:{title:"Asset Family Page", tag:"Asset families, finally united."},
-    ar:{title:"صفحة عائلات الأصول", tag:"عائلات الأصول أخيراً مجتمعة."},
+    fr:{title:"Asset Family Page"},
+    en:{title:"Asset Family Page"},
+    ar:{title:"صفحة عائلات الأصول"},
   },
   {
     route: `/v2/asset-families/create`,
-    fr:{title:"Asset Family Creation", tag:"Une nouvelle lignée en trois clics."},
-    en:{title:"Asset Family Creation", tag:"A new lineage in three clicks."},
-    ar:{title:"إنشاء عائلة أصول", tag:"سلالة جديدة في ثلاث نقرات."},
+    fr:{title:"Asset Family Creation"},
+    en:{title:"Asset Family Creation"},
+    ar:{title:"إنشاء عائلة أصول"},
   },
   {
     route: `/v2/asset-creation`,
-    fr:{title:"Asset Creation Workflow", tag:"De zéro à opérationnel, sans à‑coups."},
-    en:{title:"Asset Creation Workflow", tag:"From zero to operational, smoothly."},
-    ar:{title:"مسار إنشاء الأصل", tag:"من الصفر إلى التشغيل، دون اهتزاز."},
+    fr:{title:"Asset Creation Workflow"},
+    en:{title:"Asset Creation Workflow"},
+    ar:{title:"مسار إنشاء الأصل"},
   },
   {
     route: ` https://khribgatest101.ocpms.net`,
     tag_focus:true,
-    fr:{title:"Vue Beni Amir", tag:"Le terrain, vu à travers le signal."},
-    en:{title:"Beni Amir View", tag:"The field, seen through the signal."},
-    ar:{title:"عرض بني عامر", tag:"الميدان، كما تراه الإشارة."},
+    fr:{title:"Vue Beni Amir"},
+    en:{title:"Beni Amir View"},
+    ar:{title:"عرض بني عامر"},
   },
 ];
 
@@ -764,25 +770,25 @@ const adminSteps = [
 
 const nextSteps = [
   {
-    fr:{title:"Personnalisation du Dashboard", tag:"Widgets, KPIs et mise en page sur mesure."},
-    en:{title:"Dashboard Customisation", tag:"Custom widgets, KPIs and tailored layouts."},
-    ar:{title:"تخصيص لوحة التحكم", tag:"ودجات ومؤشرات وتخطيط مخصص."},
+    fr:{title:"Personnalisation du Dashboard"},
+    en:{title:"Dashboard Customisation"},
+    ar:{title:"تخصيص لوحة التحكم"},
   },
   {
-    fr:{title:"Personnalisation Asset Details", tag:"Fiche actif adaptable selon le contexte métier."},
-    en:{title:"Asset Detail Customisation", tag:"Context-aware asset detail views."},
-    ar:{title:"تخصيص تفاصيل الأصل", tag:"عرض تفاصيل الأصل حسب السياق."},
+    fr:{title:"Personnalisation Asset Details"},
+    en:{title:"Asset Detail Customisation"},
+    ar:{title:"تخصيص تفاصيل الأصل"},
   },
   {
-    fr:{title:"Compléter 5 pages Espace Admin", tag:"Finaliser les dernières pages admin en migration design."},
-    en:{title:"Complete 5 Admin Area Pages", tag:"Finish the remaining admin pages in the new design."},
-    ar:{title:"إكمال 5 صفحات مساحة الإدارة", tag:"إنهاء صفحات الإدارة المتبقية بالتصميم الجديد."},
+    fr:{title:"Compléter 5 pages Espace Admin"},
+    en:{title:"Complete 5 Admin Area Pages"},
+    ar:{title:"إكمال 5 صفحات مساحة الإدارة"},
   },
   {
     more:true,
-    fr:{title:"Et bien plus…", tag:"Nouvelles zones, workflows et modules à venir."},
-    en:{title:"And more…", tag:"New areas, workflows and modules coming soon."},
-    ar:{title:"والمزيد…", tag:"مناطق ومسارات ووحدات جديدة قريباً."},
+    fr:{title:"Et bien plus…"},
+    en:{title:"And more…"},
+    ar:{title:"والمزيد…"},
   },
 ];
 
@@ -795,9 +801,9 @@ const i18n = {
     langAria:"Langue",
     eyebrow:"MIGRATION V3 · DESIGN",
     heroTitleA:"Le signal, ", heroTitleB:"capté", heroTitleC:" partout.",
-    heroSub:"Vingt-cinq pages du parcours actif ont été repensées et redéployées sur v3.i-sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.",
+    heroSub:"Vingt-six pages du parcours actif ont été repensées et redéployées sur v3.i-sense.io. Chaque carte pointe directement vers la page réelle — cliquez, l'interface parle d'elle‑même.",
     metaPages:"pages livrées", metaLive:"en production", metaLang:"multilingue",
-    metaLangCode:"FR·EN·AR",
+    metaLangCode:"FR·EN·AR.ES",
     metaDarkModeNum:"Mode sombre", metaDarkMode:"support thème",
     metaCustomNum:"Personnalisation", metaCustomSection:"sections personnalisées",
     flowTitle:"Suivez le fil, du premier signal à l'administration.",
@@ -827,9 +833,9 @@ const i18n = {
     langAria:"Language",
     eyebrow:"V3 MIGRATION · DESIGN",
     heroTitleA:"The signal, ", heroTitleB:"captured", heroTitleC:" everywhere.",
-    heroSub:"Twenty-five pages across the active journey have been redesigned and redeployed on v3.i-sense.io. Each card links directly to the live page — click and let the interface speak for itself.",
+    heroSub:"Twenty-six pages across the active journey have been redesigned and redeployed on v3.i-sense.io. Each card links directly to the live page — click and let the interface speak for itself.",
     metaPages:"pages delivered", metaLive:"in production", metaLang:"multilingual",
-    metaLangCode:"FR·EN·AR",
+    metaLangCode:"FR·EN·AR.ES",
     metaDarkModeNum:"Dark Mode", metaDarkMode:"theme support",
     metaCustomNum:"Customization", metaCustomSection:"custom sections",
     flowTitle:"Follow the thread, from the first signal to administration.",
@@ -859,9 +865,9 @@ const i18n = {
     langAria:"اللغة",
     eyebrow:"ترحيل V3 · التصميم",
     heroTitleA:"الإشارة، ", heroTitleB:"ملتقطة", heroTitleC:" في كل مكان.",
-    heroSub:"تمت إعادة تصميم خمس وعشرين صفحة من مسار الأصول ونشرها على v3.i-sense.io. كل بطاقة تقود مباشرة إلى الصفحة الحقيقية — انقر، فالواجهة تتحدث عن نفسها.",
+    heroSub:"تمت إعادة تصميم ست وعشرين صفحة من مسار الأصول ونشرها على v3.i-sense.io. كل بطاقة تقود مباشرة إلى الصفحة الحقيقية — انقر، فالواجهة تتحدث عن نفسها.",
     metaPages:"صفحة منجزة", metaLive:"قيد التشغيل", metaLang:"متعدد اللغات",
-    metaLangCode:"FR·EN·AR",
+    metaLangCode:"FR·EN·AR.ES",
     metaDarkModeNum:"الوضع الداكن", metaDarkMode:"دعم السمات",
     metaCustomNum:"التخصيص", metaCustomSection:"أقسام مخصصة",
     flowTitle:"تابع الخيط، من أول إشارة إلى لوحة الإدارة.",
@@ -923,7 +929,6 @@ function renderSteps(lang){
       <div class="card">
         <div class="card-left">
           <div class="step-title">${stepT.title}${badge}</div>
-          <div class="step-tag">${stepT.tag}</div>
           <span class="step-route">${s.route}</span>
         </div>
         <a class="go-btn" href="${BASE_URL}${s.route}" target="_blank" rel="noopener">
@@ -957,7 +962,6 @@ function renderSteps(lang){
       <div class="card-top">
         <div class="card-left">
           <div class="step-title">${t.adminSectionTitle}<span class="badge-admin">${t.admin}</span></div>
-          <div class="step-tag">${t.adminSectionTag}</div>
           <div class="admin-count">${t.adminPagesCount}</div>
         </div>
       </div>
@@ -986,7 +990,6 @@ function renderNextSteps(lang){
           <div class="next-card-inner" style="text-align:center;">
             <div class="next-more-dots">···</div>
             <div class="next-title" style="margin-top:8px;">${itemT.title}</div>
-            <div class="next-tag">${itemT.tag}</div>
           </div>
         </div>
       `;
@@ -996,7 +999,6 @@ function renderNextSteps(lang){
         <div class="next-card-inner">
           <span class="next-status">${t.nextStatus}</span>
           <div class="next-title">${itemT.title}</div>
-          <div class="next-tag">${itemT.tag}</div>
         </div>
       </div>
     `;
